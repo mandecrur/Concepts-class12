@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 Ejercicios de Conceptos — Clase 12 — A28-EBRS-11</title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap");
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --navy:#1a2744;--navy-mid:#243460;--gold:#c8922a;
+    --ink:#1c1c1e;--ink-2:#3a3a3c;--ink-3:#6e6e73;--rule:#d4d4d8;
+    --bg:#f7f6f2;--white:#fff;--green:#1a6640;--green-lt:#e6f4ec;
+    --red:#8b1a1a;--red-lt:#faeaea;
+  }
+  body{font-family:"Inter",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding:0 0 4rem}
+
+  .exam-header{background:var(--navy);color:#fff;padding:1.75rem 2rem 1.5rem;position:relative}
+  .exam-header::after{content:"";position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--gold)}
+  .hinner{max-width:820px;margin:0 auto;display:grid;grid-template-columns:1fr auto;align-items:start;gap:1.5rem}
+  .etag{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+  .etitle{font-family:"Crimson Pro",Georgia,serif;font-size:clamp(1.3rem,3vw,1.8rem);font-weight:600;line-height:1.2;margin-bottom:.3rem}
+  .esub{font-size:.8rem;color:rgba(255,255,255,.5);margin-bottom:1rem}
+  .meta-row{display:flex;flex-wrap:wrap;gap:.5rem}
+  .mpill{font-size:.7rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:3px;padding:.2rem .65rem;color:rgba(255,255,255,.65)}
+
+  .prog-wrap{max-width:820px;margin:1.2rem auto 0;padding:0 2rem}
+  .prog-top{display:flex;justify-content:space-between;font-size:.7rem;color:var(--ink-3);margin-bottom:.3rem}
+  .prog-track{height:4px;background:var(--rule);border-radius:2px;overflow:hidden}
+  .prog-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .4s ease}
+
+  .dots{max-width:820px;margin:.9rem auto 0;padding:0 2rem;display:flex;flex-wrap:wrap;gap:.35rem}
+  .dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--rule);background:var(--white);font-size:.62rem;font-weight:600;color:var(--ink-3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;flex-shrink:0}
+  .dot.active{border-color:var(--navy);background:var(--navy);color:#fff}
+  .dot.ok{border-color:var(--green);background:var(--green-lt);color:var(--green)}
+  .dot.fail{border-color:var(--red);background:var(--red-lt);color:var(--red)}
+
+  .main{max-width:820px;margin:1.5rem auto 0;padding:0 2rem}
+  .qcard{background:var(--white);border:1px solid var(--rule);border-radius:8px;overflow:hidden;display:none}
+  .qcard.active{display:block}
+
+  .situation{background:#f0f3fa;border-left:4px solid var(--navy);border-radius:0 6px 6px 0;padding:1rem 1.1rem;margin:1.2rem 1.5rem 0;font-size:.875rem;line-height:1.72;color:var(--ink-2)}
+  .situation-label{font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin-bottom:.55rem}
+  .situation p{margin-bottom:.5rem}
+  .situation p:last-child{margin-bottom:0}
+  .situation em{font-style:italic;color:var(--ink)}
+  .situation strong{font-weight:600;color:var(--ink)}
+
+  .qhead{padding:1.3rem 1.5rem .85rem}
+  .qnum{font-size:.72rem;font-weight:600;color:var(--ink-3);margin-bottom:.45rem;letter-spacing:.03em}
+  .qstem{font-family:"Crimson Pro",Georgia,serif;font-size:1.07rem;line-height:1.65;color:var(--ink)}
+  .qstem strong{font-weight:600}
+  .qstem em{font-style:italic}
+
+  .qbody{padding:.85rem 1.5rem 1.3rem}
+  .opt{display:flex;align-items:flex-start;gap:.7rem;padding:.65rem .85rem;border:1.5px solid var(--rule);border-radius:5px;margin-bottom:.45rem;cursor:pointer;transition:border-color .15s,background .15s;user-select:none;width:100%;text-align:left;background:var(--white);font-family:"Inter",sans-serif}
+  .opt:last-of-type{margin-bottom:0}
+  .opt:hover:not(.locked){border-color:#7b9de8;background:#f0f3fa}
+  .opt.sel{border-color:var(--navy);background:#edf0f9}
+  .opt.cor{border-color:var(--green);background:var(--green-lt)}
+  .opt.wrg{border-color:var(--red);background:var(--red-lt)}
+  .opt.locked{cursor:default}
+  .obadge{flex-shrink:0;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--rule);font-size:.7rem;font-weight:700;color:var(--ink-3);display:flex;align-items:center;justify-content:center;margin-top:.1rem;transition:all .15s}
+  .opt.sel .obadge{border-color:var(--navy);color:var(--navy)}
+  .opt.cor .obadge{border-color:var(--green);color:var(--green)}
+  .opt.wrg .obadge{border-color:var(--red);color:var(--red)}
+  .otext{font-size:.875rem;line-height:1.6;color:var(--ink-2);padding-top:.05rem}
+  .opt.cor .otext{color:var(--green);font-weight:500}
+  .opt.wrg .otext{color:var(--red)}
+
+  .acts{display:flex;align-items:center;gap:.7rem;margin-top:1rem;flex-wrap:wrap}
+  .bcheck{padding:.55rem 1.35rem;background:var(--navy);color:#fff;font-size:.8rem;font-weight:500;border:none;border-radius:4px;cursor:pointer;transition:background .15s,opacity .15s;font-family:"Inter",sans-serif}
+  .bcheck:disabled{opacity:.3;cursor:not-allowed}
+  .bcheck:hover:not(:disabled){background:var(--navy-mid)}
+  .bnext{padding:.55rem 1.35rem;background:var(--gold);color:#fff;font-size:.8rem;font-weight:500;border:none;border-radius:4px;cursor:pointer;display:none;font-family:"Inter",sans-serif;transition:background .15s}
+  .bnext:hover{background:#b07a20}
+  .rbadge{font-size:.74rem;font-weight:600;padding:.28rem .65rem;border-radius:3px;display:none}
+  .rbadge.ok{display:inline-block;background:var(--green-lt);color:var(--green)}
+  .rbadge.fail{display:inline-block;background:var(--red-lt);color:var(--red)}
+
+  .exp{display:none;margin-top:1rem;padding:.9rem 1rem .95rem;background:var(--bg);border-left:3px solid var(--gold);border-radius:0 4px 4px 0}
+  .exp.vis{display:block}
+  .explbl{font-size:.67rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--gold);margin-bottom:.38rem}
+  .exptext{font-size:.855rem;line-height:1.7;color:var(--ink-2)}
+  .exptext strong{color:var(--ink);font-weight:600}
+  .exptext em{font-style:italic}
+
+  .final{display:none;background:var(--navy);color:#fff;border-radius:8px;padding:2.25rem 2rem;text-align:center;margin-top:1.5rem}
+  .final.vis{display:block}
+  .fscore{font-family:"Crimson Pro",serif;font-size:3.2rem;font-weight:600;color:var(--gold);line-height:1}
+  .flbl{font-size:.84rem;color:rgba(255,255,255,.5);margin:.3rem 0 1.2rem}
+  .fmsg{font-size:.82rem;color:rgba(255,255,255,.42);margin-bottom:1.5rem;max-width:400px;margin-left:auto;margin-right:auto}
+  .fgrid{display:flex;justify-content:center;gap:2rem;margin-bottom:1.5rem}
+  .fstat-n{font-size:1.8rem;font-weight:600}
+  .fstat-n.g{color:#6ee7a0}
+  .fstat-n.r{color:#f87171}
+  .fstat-l{font-size:.7rem;color:rgba(255,255,255,.35);margin-top:.15rem}
+  .breset{padding:.6rem 1.5rem;background:transparent;color:#fff;font-size:.8rem;font-weight:500;border:1.5px solid rgba(255,255,255,.28);border-radius:4px;cursor:pointer;font-family:"Inter",sans-serif;transition:background .15s}
+  .breset:hover{background:rgba(255,255,255,.08)}
+
+  @media(max-width:540px){
+    .hinner{grid-template-columns:1fr}
+    .main,.prog-wrap,.dots{padding:0 1rem}
+    .qhead,.qbody{padding-left:1rem;padding-right:1rem}
+    .situation{margin-left:1rem;margin-right:1rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="exam-header">
+  <div class="hinner">
+    <div>
+      <p class="etag">EBR Secundaria &middot; &Aacute;rea: Ingl&eacute;s como Lengua Extranjera</p>
+      <h1 class="etitle">Ejercicios de Conceptos</h1>
+      <p class="esub">Clase 12 &middot; PPP &middot; TTT &middot; Guided Discovery &middot; M&eacute;todos hist&oacute;ricos &middot; Cooperative &amp; Collaborative Learning</p>
+      <div class="meta-row">
+        <span class="mpill">10 questions</span>
+        <span class="mpill">Read carefully before answering</span>
+        <span class="mpill">Harmer &middot; Krashen &middot; Asher &middot; Johnson &amp; Johnson &middot; Dillenbourg</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="prog-wrap">
+  <div class="prog-top">
+    <span id="plbl">Pregunta 1 de 10</span>
+    <span id="ppct">10%</span>
+  </div>
+  <div class="prog-track"><div class="prog-fill" id="pfill" style="width:10%"></div></div>
+</div>
+
+<div class="dots">
+  <div class="dot active" id="d1">1</div><div class="dot" id="d2">2</div><div class="dot" id="d3">3</div><div class="dot" id="d4">4</div><div class="dot" id="d5">5</div><div class="dot" id="d6">6</div><div class="dot" id="d7">7</div><div class="dot" id="d8">8</div><div class="dot" id="d9">9</div><div class="dot" id="d10">10</div>
+</div>
+
+<main class="main">
+
+<!-- Q1 -->
+<div class="qcard active" id="q1">
+  <div class="qhead">
+    <p class="qnum">Concepto 1</p>
+    <p class="qstem">&iquest;Cu&aacute;l es la caracter&iacute;stica fundamental que define al modelo PPP y lo distingue de los enfoques activos?</p>
+  </div>
+  <div class="qbody">
+    <button class="opt" onclick="sel(this,'q1','A')"><span class="obadge">a</span><span class="otext">El docente controla todo el input y output ling&uuml;&iacute;stico mediante una secuencia fija: explica la gram&aacute;tica primero, luego la practica con ejercicios controlados y finalmente pide producci&oacute;n.</span></button>
+    <button class="opt" onclick="sel(this,'q1','B')"><span class="obadge">b</span><span class="otext">El alumno decide cu&aacute;ndo practicar y qu&eacute; estructuras usar seg&uacute;n sus necesidades comunicativas.</span></button>
+    <button class="opt" onclick="sel(this,'q1','C')"><span class="obadge">c</span><span class="otext">Los estudiantes trabajan en grupos aut&oacute;nomos para co-construir el conocimiento gramatical sin intervenci&oacute;n docente.</span></button>
+    <div class="acts">
+      <button class="bcheck" id="q1-btn" disabled onclick="chk('q1','A',1)">Verificar</button>
+      <span class="rbadge" id="q1-rb"></span>
+      <button class="bnext" id="q1-nx" onclick="goTo(2)">Siguiente &rarr;</button>
+    </div>
+    <div class="exp" id="q1-exp">
+      <p class="explbl">Respuesta correcta: a &mdash; Explicaci&oacute;n</p>
+      <p class="exptext">El PPP (Harmer, 2007) es un enfoque deductivo donde el docente presenta la regla primero, luego dirige la pr&aacute;ctica controlada (accuracy) y al final pide producci&oacute;n simulada. El control total del input/output por parte del docente es su rasgo definitorio &mdash; y la raz&oacute;n por la que el MINEDU lo sit&uacute;a como distractor frente a enfoques comunicativos activos.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q2 -->
+<div class="qcard" id="q2">
+  <div class="qhead">
+    <p class="qnum">Concepto 2</p>
+    <p class="qstem">&iquest;Cu&aacute;l es la diferencia esencial entre el Aprendizaje Cooperativo y el Aprendizaje Colaborativo seg&uacute;n el MINEDU?</p>
+  </div>
+  <div class="qbody">
+    <button class="opt" onclick="sel(this,'q2','A')"><span class="obadge">a</span><span class="otext">En el Cooperativo los alumnos trabajan solos y luego comparten; en el Colaborativo trabajan en parejas desde el inicio.</span></button>
+    <button class="opt" onclick="sel(this,'q2','B')"><span class="obadge">b</span><span class="otext">En el Cooperativo el docente asigna roles formales fijos y controla la estructura del grupo; en el Colaborativo los alumnos gozan de m&aacute;xima autonom&iacute;a y se organizan horizontalmente sin roles impuestos.</span></button>
+    <button class="opt" onclick="sel(this,'q2','C')"><span class="obadge">c</span><span class="otext">En el Cooperativo se usa solo la L2; en el Colaborativo se puede usar la L1 para negociar significados.</span></button>
+    <div class="acts">
+      <button class="bcheck" id="q2-btn" disabled onclick="chk('q2','B',2)">Verificar</button>
+      <span class="rbadge" id="q2-rb"></span>
+      <button class="bnext" id="q2-nx" onclick="goTo(3)">Siguiente &rarr;</button>
+    </div>
+    <div class="exp" id="q2-exp">
+      <p class="explbl">Respuesta correcta: b &mdash; Explicaci&oacute;n</p>
+      <p class="exptext">Esta es la distinci&oacute;n m&aacute;s evaluada en el examen entre ambos enfoques. En el Cooperative Learning (Johnson &amp; Johnson, 2009) el docente dise&ntilde;a, estructura y asigna roles formales (l&iacute;der, secretario, portavoz). En el Collaborative Learning (Dillenbourg, 1999) los estudiantes se organizan de forma sim&eacute;trica y aut&oacute;noma, negocian sus propias interacciones y co-construyen el conocimiento sin estructura impuesta desde afuera.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q3 -->
+<div class="qcard" id="q3">
+  <div class="qhead">
+    <p class="qnum">Concepto 3</p>
+    <p class="qstem">&iquest;Qu&eacute; principio te&oacute;rico fundamenta el Natural Approach de Krashen y Terrell (1983)?</p>
+  </div>
+  <div class="qbody">
+    <button class="opt" onclick="sel(this,'q3','A')"><span class="obadge">a</span><span class="otext">El idioma se aprende repitiendo patrones orales hasta que se forman h&aacute;bitos ling&uuml;&iacute;sticos autom&aacute;ticos.</span></button>
+    <button class="opt" onclick="sel(this,'q3','B')"><span class="obadge">b</span><span class="otext">El lenguaje se adquiere respondiendo a comandos f&iacute;sicos antes de producir lenguaje oral.</span></button>
+    <button class="opt" onclick="sel(this,'q3','C')"><span class="obadge">c</span><span class="otext">El alumno adquiere el idioma de forma natural mediante exposici&oacute;n a input comprensible ligeramente superior a su nivel actual (i+1), sin que se ense&ntilde;e gram&aacute;tica expl&iacute;citamente.</span></button>
+    <div class="acts">
+      <button class="bcheck" id="q3-btn" disabled onclick="chk('q3','C',3)">Verificar</button>
+      <span class="rbadge" id="q3-rb"></span>
+      <button class="bnext" id="q3-nx" onclick="goTo(4)">Siguiente &rarr;</button>
+    </div>
+    <div class="exp" id="q3-exp">
+      <p class="explbl">Respuesta correcta: c &mdash; Explicaci&oacute;n</p>
+      <p class="exptext">El Natural Approach se basa en la hip&oacute;tesis del input comprensible de Krashen: el alumno adquiere el idioma cuando se le expone a input que puede comprender en su mayor parte pero que contiene estructuras nuevas (i+1). No se ense&ntilde;a gram&aacute;tica expl&iacute;cita, se tolera el silent period inicial y se mantiene el filtro afectivo bajo con un ambiente sin ansiedad. La opci&oacute;n <strong>a</strong> describe el Audio-Lingual; la opci&oacute;n <strong>b</strong> describe el TPR.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q4 -->
+<div class="qcard" id="q4">
+  <div class="situation">
+    <div class="situation-label">Situaci&oacute;n</div>
+    <p>Un docente quiere ense&ntilde;ar vocabulario de colores y tama&ntilde;os a principiantes. Entra al aula con objetos de diferentes colores y tama&ntilde;os, los muestra uno a uno diciendo en ingl&eacute;s: <em>&ldquo;This is a big red box. This is a small blue ball.&rdquo;</em> Nunca traduce al espa&ntilde;ol. Cuando los alumnos no entienden una palabra, se&ntilde;ala o gesticula.</p>
+  </div>
+  <div class="qhead">
+    <p class="qnum">Concepto 4</p>
+    <p class="qstem">&iquest;Qu&eacute; m&eacute;todo hist&oacute;rico describe esta secuencia?</p>
+  </div>
+  <div class="qbody">
+    <button class="opt" onclick="sel(this,'q4','A')"><span class="obadge">a</span><span class="otext">Direct Method.</span></button>
+    <button class="opt" onclick="sel(this,'q4','B')"><span class="obadge">b</span><span class="otext">Natural Approach.</span></button>
+    <button class="opt" onclick="sel(this,'q4','C')"><span class="obadge">c</span><span class="otext">TPR &mdash; Total Physical Response.</span></button>
+    <div class="acts">
+      <button class="bcheck" id="q4-btn" disabled onclick="chk('q4','A',4)">Verificar</button>
+      <span class="rbadge" id="q4-rb"></span>
+      <button class="bnext" id="q4-nx" onclick="goTo(5)">Siguiente &rarr;</button>
+    </div>
+    <div class="exp" id="q4-exp">
+      <p class="explbl">Respuesta correcta: a &mdash; Explicaci&oacute;n</p>
+      <p class="exptext">El Direct Method se define por tres rasgos que est&aacute;n todos presentes: (1) uso exclusivo de la L2 &mdash; la traducci&oacute;n est&aacute; completamente prohibida; (2) el vocabulario se ense&ntilde;a mediante objetos, im&aacute;genes y gestos, nunca con equivalentes en la L1; (3) gran &eacute;nfasis en pronunciaci&oacute;n correcta. El Natural Approach no pedir&iacute;a ninguna producci&oacute;n todav&iacute;a; el TPR requerir&iacute;a que los alumnos respondan a comandos con acciones f&iacute;sicas, no observar objetos.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q5 -->
+<div class="qcard" id="q5">
+  <div class="qhead">
+    <p class="qnum">Concepto 5</p>
+    <p class="qstem">&iquest;Cu&aacute;l es el elemento que distingue al TPR (Asher, 1977) del Direct Method y del Natural Approach?</p>
+  </div>
+  <div class="qbody">
+    <button class="opt" onclick="sel(this,'q5','A')"><span class="obadge">a</span><span class="otext">El uso exclusivo del ingl&eacute;s en el aula sin recurrir a la L1 del alumno.</span></button>
+    <button class="opt" onclick="sel(this,'q5','B')"><span class="obadge">b</span><span class="otext">La adquisici&oacute;n del idioma a trav&eacute;s de respuestas f&iacute;sicas a comandos orales, donde el cuerpo act&uacute;a antes de que el alumno hable.</span></button>
+    <button class="opt" onclick="sel(this,'q5','C')"><span class="obadge">c</span><span class="otext">La exposici&oacute;n del alumno a input comprensible sin exigir producci&oacute;n oral temprana.</span></button>
+    <div class="acts">
+      <button class="bcheck" id="q5-btn" disabled onclick="chk('q5','B',5)">Verificar</button>
+      <span class="rbadge" id="q5-rb"></span>
+      <button class="bnext" id="q5-nx" onclick="goTo(6)">Siguiente &rarr;</button>
+    </div>
+    <div class="exp" id="q5-exp">
+      <p class="explbl">Respuesta correcta: b &mdash; Explicaci&oacute;n</p>
+      <p class="exptext">El TPR (Total Physical Response) se basa en que el idioma se adquiere como los ni&ntilde;os aprenden la L1: primero comprenden y ejecutan acciones f&iacute;sicas (Stand up! Touch your nose! Walk to the door!) antes de producir lenguaje oral. Comprensi&oacute;n motora antes que producci&oacute;n verbal. El uso exclusivo del ingl&eacute;s <strong>(a)</strong> es el Direct Method; la exposici&oacute;n a input sin producci&oacute;n forzada <strong>(c)</strong> es el Natural Approach.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q6 -->
+<div class="qcard" id="q6">
+  <div class="qhead">
+    <p class="qnum">Concepto 6</p>
+    <p class="qstem">&iquest;Qu&eacute; hace al Test&ndash;Teach&ndash;Test (TTT) m&aacute;s eficiente que el PPP desde la perspectiva del aprendizaje centrado en el alumno?</p>
+  </div>
+  <div class="qbody">
+    <button class="opt" onclick="sel(this,'q6','A')"><span class="obadge">a</span><span class="otext">El TTT utiliza m&aacute;s tecnolog&iacute;a y recursos visuales que el PPP, lo que motiva m&aacute;s a los estudiantes.</span></button>
+    <button class="opt" onclick="sel(this,'q6','B')"><span class="obadge">b</span><span class="otext">El TTT elimina la etapa de producci&oacute;n, reduciendo la ansiedad comunicativa de los estudiantes.</span></button>
+    <button class="opt" onclick="sel(this,'q6','C')"><span class="obadge">c</span><span class="otext">En el TTT el docente ense&ntilde;a &uacute;nicamente lo que los alumnos no saben y realmente necesitan, evitando explicar contenido que ya dominan, a diferencia del PPP que ense&ntilde;a todo por igual.</span></button>
+    <div class="acts">
+      <button class="bcheck" id="q6-btn" disabled onclick="chk('q6','C',6)">Verificar</button>
+      <span class="rbadge" id="q6-rb"></span>
+      <button class="bnext" id="q6-nx" onclick="goTo(7)">Siguiente &rarr;</button>
+    </div>
+    <div class="exp" id="q6-exp">
+      <p class="explbl">Respuesta correcta: c &mdash; Explicaci&oacute;n</p>
+      <p class="exptext">La ventaja central del TTT es su car&aacute;cter diagn&oacute;stico: el primer Test revela exactamente los vac&iacute;os ling&uuml;&iacute;sticos reales de ese grupo espec&iacute;fico. El docente solo ense&ntilde;a (Teach) lo que los alumnos necesitaron pero no pudieron producir correctamente. Eso lo hace m&aacute;s eficiente que el PPP, que ense&ntilde;a toda la gram&aacute;tica independientemente de lo que los alumnos ya saben. No elimina la producci&oacute;n <strong>(b)</strong> &mdash; el segundo Test es precisamente la verificaci&oacute;n de la producci&oacute;n.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q7 -->
+<div class="qcard" id="q7">
+  <div class="qhead">
+    <p class="qnum">Concepto 7</p>
+    <p class="qstem">&iquest;Cu&aacute;l es la diferencia entre la ense&ntilde;anza deductiva (PPP) y la ense&ntilde;anza inductiva (Guided Discovery) en cuanto al rol del alumno?</p>
+  </div>
+  <div class="qbody">
+    <button class="opt" onclick="sel(this,'q7','A')"><span class="obadge">a</span><span class="otext">En la deductiva el alumno recibe la regla ya elaborada por el docente y la aplica; en la inductiva el alumno analiza ejemplos, identifica patrones y construye la regla por s&iacute; mismo.</span></button>
+    <button class="opt" onclick="sel(this,'q7','B')"><span class="obadge">b</span><span class="otext">En la deductiva el alumno trabaja en grupos; en la inductiva trabaja solo con el libro de texto.</span></button>
+    <button class="opt" onclick="sel(this,'q7','C')"><span class="obadge">c</span><span class="otext">En la deductiva el alumno eval&uacute;a al docente; en la inductiva el docente eval&uacute;a al alumno.</span></button>
+    <div class="acts">
+      <button class="bcheck" id="q7-btn" disabled onclick="chk('q7','A',7)">Verificar</button>
+      <span class="rbadge" id="q7-rb"></span>
+      <button class="bnext" id="q7-nx" onclick="goTo(8)">Siguiente &rarr;</button>
+    </div>
+    <div class="exp" id="q7-exp">
+      <p class="explbl">Respuesta correcta: a &mdash; Explicaci&oacute;n</p>
+      <p class="exptext">Esta distinci&oacute;n es fundamental para el examen. En el enfoque deductivo (PPP) el docente transmite la regla terminada y el alumno la memoriza y aplica &mdash; procesamiento superficial. En el Guided Discovery el alumno observa ejemplos en contexto, responde a preguntas guiadoras y formula la regla con sus propias palabras &mdash; procesamiento profundo que favorece la retenci&oacute;n a largo plazo.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q8 -->
+<div class="qcard" id="q8">
+  <div class="qhead">
+    <p class="qnum">Concepto 8</p>
+    <p class="qstem">&iquest;Cu&aacute;l de los siguientes pilares del Aprendizaje Cooperativo (Johnson &amp; Johnson, 2009) establece que cada integrante del grupo debe responder por su contribuci&oacute;n personal al trabajo colectivo?</p>
+  </div>
+  <div class="qbody">
+    <button class="opt" onclick="sel(this,'q8','A')"><span class="obadge">a</span><span class="otext">Interdependencia positiva.</span></button>
+    <button class="opt" onclick="sel(this,'q8','B')"><span class="obadge">b</span><span class="otext">Responsabilidad individual.</span></button>
+    <button class="opt" onclick="sel(this,'q8','C')"><span class="obadge">c</span><span class="otext">Interacci&oacute;n simult&aacute;nea.</span></button>
+    <div class="acts">
+      <button class="bcheck" id="q8-btn" disabled onclick="chk('q8','B',8)">Verificar</button>
+      <span class="rbadge" id="q8-rb"></span>
+      <button class="bnext" id="q8-nx" onclick="goTo(9)">Siguiente &rarr;</button>
+    </div>
+    <div class="exp" id="q8-exp">
+      <p class="explbl">Respuesta correcta: b &mdash; Explicaci&oacute;n</p>
+      <p class="exptext">La responsabilidad individual (individual accountability) es uno de los pilares t&eacute;cnicos del Cooperative Learning: cada miembro del equipo sabe que debe rendir cuentas de su aporte espec&iacute;fico &mdash; no puede esconderse detr&aacute;s del grupo. La interdependencia positiva <strong>(a)</strong> establece que el &eacute;xito individual depende del &eacute;xito grupal &mdash; si uno falla, el grupo falla. Ambos pilares coexisten, pero la pregunta describe espec&iacute;ficamente el principio de rendici&oacute;n de cuentas personal.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q9 -->
+<div class="qcard" id="q9">
+  <div class="situation">
+    <div class="situation-label">Situaci&oacute;n</div>
+    <p>Un docente escribe en la pizarra las siguientes oraciones: <em>&ldquo;She has lived here for 10 years.&rdquo; / &ldquo;They have worked together since 2019.&rdquo; / &ldquo;He has studied English for 6 months.&rdquo;</em> Luego pregunta: <em>&ldquo;&iquest;Qu&eacute; tienen en com&uacute;n todas estas frases? &iquest;Qu&eacute; diferencia hay entre FOR y SINCE?&rdquo;</em> Los estudiantes discuten en pares y proponen la regla.</p>
+  </div>
+  <div class="qhead">
+    <p class="qnum">Concepto 9</p>
+    <p class="qstem">&iquest;Qu&eacute; enfoque de presentaci&oacute;n del lenguaje aplica el docente?</p>
+  </div>
+  <div class="qbody">
+    <button class="opt" onclick="sel(this,'q9','A')"><span class="obadge">a</span><span class="otext">PPP &mdash; Presentation-Practice-Production.</span></button>
+    <button class="opt" onclick="sel(this,'q9','B')"><span class="obadge">b</span><span class="otext">Test&ndash;Teach&ndash;Test (TTT).</span></button>
+    <button class="opt" onclick="sel(this,'q9','C')"><span class="obadge">c</span><span class="otext">Guided Discovery &mdash; Descubrimiento guiado.</span></button>
+    <div class="acts">
+      <button class="bcheck" id="q9-btn" disabled onclick="chk('q9','C',9)">Verificar</button>
+      <span class="rbadge" id="q9-rb"></span>
+      <button class="bnext" id="q9-nx" onclick="goTo(10)">Siguiente &rarr;</button>
+    </div>
+    <div class="exp" id="q9-exp">
+      <p class="explbl">Respuesta correcta: c &mdash; Explicaci&oacute;n</p>
+      <p class="exptext">El Guided Discovery se reconoce por su secuencia inductiva exacta: el docente presenta ejemplos del lenguaje objetivo en contexto &rarr; hace preguntas que guian la atenci&oacute;n hacia el patr&oacute;n &rarr; los estudiantes formulan la regla por s&iacute; mismos &rarr; el docente confirma y formaliza. No es PPP porque el docente no explica la regla primero. No es TTT porque no hay una tarea diagn&oacute;stica inicial &mdash; el punto de partida son los ejemplos, no una prueba de producci&oacute;n.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Q10 -->
+<div class="qcard" id="q10">
+  <div class="qhead">
+    <p class="qnum">Concepto 10</p>
+    <p class="qstem">&iquest;Cu&aacute;l de los siguientes escenarios representa un uso correcto del Aprendizaje Colaborativo en un aula de ingl&eacute;s?</p>
+  </div>
+  <div class="qbody">
+    <button class="opt" onclick="sel(this,'q10','A')"><span class="obadge">a</span><span class="otext">El docente plantea el reto: &ldquo;En equipos, dise&ntilde;en una campa&ntilde;a de concientizaci&oacute;n sobre el uso del agua en su comunidad y pres&eacute;ntala en ingl&eacute;s.&rdquo; Los estudiantes deciden c&oacute;mo organizarse, qui&eacute;n hace qu&eacute; y c&oacute;mo presentar el resultado sin que el docente imponga estructura.</span></button>
+    <button class="opt" onclick="sel(this,'q10','B')"><span class="obadge">b</span><span class="otext">El docente forma grupos de cuatro, asigna a cada miembro un rol (l&iacute;der, secretario, controlador de tiempo, portavoz) y les entrega una r&uacute;brica que especifica exactamente c&oacute;mo dividir el trabajo.</span></button>
+    <button class="opt" onclick="sel(this,'q10','C')"><span class="obadge">c</span><span class="otext">El docente explica el tema primero, los estudiantes practican con ejercicios del libro y luego trabajan en grupo para producir un di&aacute;logo siguiendo el modelo del texto.</span></button>
+    <div class="acts">
+      <button class="bcheck" id="q10-btn" disabled onclick="chk('q10','A',10)">Verificar</button>
+      <span class="rbadge" id="q10-rb"></span>
+      <button class="bnext" id="q10-nx" onclick="showFinal()">Ver resultados &rarr;</button>
+    </div>
+    <div class="exp" id="q10-exp">
+      <p class="explbl">Respuesta correcta: a &mdash; Explicaci&oacute;n</p>
+      <p class="exptext">El Collaborative Learning (Dillenbourg, 1999; Oxford, 1997) exige que el docente plantee el reto significativo, pero que sean los propios estudiantes quienes decidan aut&oacute;nomamente c&oacute;mo organizarse, distribuir el trabajo y coordinar sus interacciones &mdash; di&aacute;logo horizontal sin jerarqu&iacute;as impuestas. La opci&oacute;n <strong>b</strong> describe Cooperative Learning porque el docente asigna roles y divide el trabajo. La opci&oacute;n <strong>c</strong> describe PPP con trabajo en grupo en la etapa de producci&oacute;n, que no es ni cooperativo ni colaborativo en sentido t&eacute;cnico.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div class="final" id="final">
+  <div class="fscore" id="fscore">&mdash; / 10</div>
+  <div class="flbl">Resultado final &middot; Ejercicios de Conceptos &middot; Clase 12</div>
+  <div class="fmsg" id="fmsg"></div>
+  <div class="fgrid">
+    <div><div class="fstat-n g" id="fok">0</div><div class="fstat-l">Correctas</div></div>
+    <div><div class="fstat-n r" id="ferr">0</div><div class="fstat-l">Incorrectas</div></div>
+  </div>
+  <button class="breset" onclick="resetAll()">Intentar de nuevo</button>
+</div>
+
+</main>
+
+<script>
+const TOTAL=10;
+const ans={};
+const cor={q1:"A",q2:"B",q3:"C",q4:"A",q5:"B",q6:"C",q7:"A",q8:"B",q9:"C",q10:"A"};
+
+function sel(el,qid,letter){
+  const c=document.getElementById(qid);
+  if(c.classList.contains("locked"))return;
+  c.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel"));
+  el.classList.add("sel");
+  ans[qid]=letter;
+  document.getElementById(qid+"-btn").disabled=false;
+}
+
+function chk(qid,correct,n){
+  const c=document.getElementById(qid);
+  if(c.classList.contains("locked"))return;
+  c.classList.add("locked");
+  const ch=ans[qid];
+  const isOk=ch===correct;
+  c.querySelectorAll(".opt").forEach(o=>{
+    o.classList.add("locked");
+    const l=o.querySelector(".obadge").textContent.trim().toUpperCase();
+    if(l===correct) o.classList.add("cor");
+    else if(l===ch&&!isOk) o.classList.add("wrg");
+  });
+  const rb=document.getElementById(qid+"-rb");
+  document.getElementById(qid+"-btn").style.display="none";
+  rb.textContent=isOk?"\u2713 Correcto":"\u2717 Incorrecto";
+  rb.className="rbadge "+(isOk?"ok":"fail");
+  document.getElementById(qid+"-exp").classList.add("vis");
+  document.getElementById(qid+"-nx").style.display="inline-block";
+  document.getElementById("d"+n).className="dot "+(isOk?"ok":"fail");
+}
+
+function goTo(n){
+  document.querySelectorAll(".qcard").forEach(c=>c.classList.remove("active"));
+  document.getElementById("q"+n).classList.add("active");
+  document.querySelectorAll(".dot").forEach((d,i)=>{
+    if(!d.classList.contains("ok")&&!d.classList.contains("fail"))
+      d.className="dot"+(i===n-1?" active":"");
+  });
+  const pct=Math.round(n/TOTAL*100);
+  document.getElementById("pfill").style.width=pct+"%";
+  document.getElementById("plbl").textContent="Pregunta "+n+" de "+TOTAL;
+  document.getElementById("ppct").textContent=pct+"%";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showFinal(){
+  document.querySelectorAll(".qcard").forEach(c=>c.classList.remove("active"));
+  document.getElementById("pfill").style.width="100%";
+  document.getElementById("plbl").textContent="Completado";
+  document.getElementById("ppct").textContent="100%";
+  let s=0;
+  Object.keys(cor).forEach(k=>{if(ans[k]===cor[k])s++;});
+  const e=TOTAL-s,pct=Math.round(s/TOTAL*100);
+  document.getElementById("fscore").textContent=s+" / "+TOTAL;
+  document.getElementById("fok").textContent=s;
+  document.getElementById("ferr").textContent=e;
+  const msgs=["Necesitas repasar los conceptos de PPP, TTT, Guided Discovery, m\u00e9todos hist\u00f3ricos y Cooperative/Collaborative Learning antes del examen.","Buen intento. Refuerza los conceptos donde te equivocaste.","Muy buen resultado. Repasa las preguntas que fallaste.","\u00a1Puntaje perfecto! Dominas estos 10 conceptos."];
+  document.getElementById("fmsg").textContent=msgs[pct===100?3:pct>=80?2:pct>=60?1:0];
+  document.getElementById("final").classList.add("vis");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function resetAll(){
+  Object.keys(ans).forEach(k=>delete ans[k]);
+  for(let i=1;i<=TOTAL;i++){
+    const c=document.getElementById("q"+i);
+    c.classList.remove("locked","active");
+    c.querySelectorAll(".opt").forEach(o=>o.classList.remove("sel","cor","wrg","locked"));
+    const btn=c.querySelector(".bcheck");btn.disabled=true;btn.style.display="";
+    const rb=c.querySelector(".rbadge");rb.className="rbadge";rb.textContent="";
+    c.querySelector(".exp").classList.remove("vis");
+    c.querySelector(".bnext").style.display="none";
+  }
+  document.getElementById("q1").classList.add("active");
+  document.querySelectorAll(".dot").forEach((d,i)=>{d.className="dot"+(i===0?" active":"");});
+  document.getElementById("final").classList.remove("vis");
+  document.getElementById("pfill").style.width="10%";
+  document.getElementById("plbl").textContent="Pregunta 1 de 10";
+  document.getElementById("ppct").textContent="10%";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
